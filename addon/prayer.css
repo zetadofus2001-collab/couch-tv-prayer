@@ -1,0 +1,56 @@
+/* ---------------- Prayer times and adhkar (prayer.js) ----------------
+   Built by prayer.js with textContent only; not part of any design, so it shows on every look.
+   Top: one slim strip. Night look: a small dhikr card to the left of the clock. Both sit under the sheets
+   and menus (z-index 1), never take focus, and hide while a page or menu is open. */
+#prayer-strip {
+  position: fixed; left: 50%; top: 1.1%; transform: translateX(-50%); z-index: 1; pointer-events: none;
+  max-width: 80vw; box-sizing: border-box; padding: 0.35rem 1.1rem 0.4rem; border-radius: 1.25rem;
+  color: #fff; font-family: inherit; white-space: nowrap;
+  background: rgba(14, 16, 28, 0.5); backdrop-filter: blur(1rem) saturate(1.2); -webkit-backdrop-filter: blur(1rem) saturate(1.2);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.14), 0 0.75rem 2rem rgba(0, 0, 0, 0.28);
+  text-shadow: 0 0.0625rem 0.25rem rgba(0, 0, 0, 0.55);
+}
+html.lighter #prayer-strip, html.lighter #prayer-dhikr, html.lighter #prayer-info { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(14, 16, 28, 0.7); }
+#prayer-strip .pr-row1 { display: flex; align-items: center; gap: 1.4rem; }
+#prayer-strip .pr-lead { display: flex; flex-direction: column; align-items: flex-start; padding-left: 1.2rem; border-left: 0.0625rem solid rgba(255, 255, 255, 0.25); }
+#prayer-strip .pr-lead b { font-size: 1.6rem; line-height: 2.05rem; font-weight: 650; }
+#prayer-strip .pr-lead span { font-size: 1.25rem; line-height: 1.5rem; color: rgba(255, 255, 255, 0.78); }
+#prayer-strip .pr-times { display: flex; gap: 0.3rem; }
+#prayer-strip .pr-t { display: flex; flex-direction: column; align-items: center; min-width: 6.1rem; padding: 0.15rem 0.5rem 0.2rem; border-radius: 0.8rem; }
+#prayer-strip .pr-t b { font-weight: 500; font-size: 1.2rem; line-height: 1.5rem; color: rgba(255, 255, 255, 0.72); }
+#prayer-strip .pr-t i { font-style: normal; font-weight: 600; font-size: 1.65rem; line-height: 2rem; font-variant-numeric: tabular-nums; direction: ltr; }
+#prayer-strip .pr-sun { opacity: 0.7; }
+#prayer-strip .pr-next { background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.4); }
+#prayer-strip .pr-next b { color: #fff; }
+#prayer-strip .pr-now { background: rgba(120, 220, 160, 0.32); box-shadow: inset 0 0 0 0.0625rem rgba(160, 255, 200, 0.55); }
+
+/* the two cards, Night look only, in the empty space either side of the clock: on the left the adhkar (or a verse or
+   hadith), on the right the date, the countdown, the weather and the rates, one at a time */
+#prayer-dhikr, #prayer-info { display: none; }
+html.theme-night #prayer-dhikr.on, html.theme-night #prayer-info.on {
+  display: block; position: fixed; top: 15.5%; z-index: 1; pointer-events: none;
+  width: 31rem; box-sizing: border-box; padding: 0.8rem 1.2rem 0.9rem; border-radius: 1.4rem; text-align: right; color: #fff;
+  background: rgba(14, 16, 28, 0.46); backdrop-filter: blur(1rem) saturate(1.2); -webkit-backdrop-filter: blur(1rem) saturate(1.2);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.14), 0 0.75rem 2rem rgba(0, 0, 0, 0.28);
+  text-shadow: 0 0.0625rem 0.25rem rgba(0, 0, 0, 0.55);
+}
+html.theme-night #prayer-dhikr.on { left: 5.2rem; }
+html.theme-night #prayer-info.on { right: 5.2rem; width: 28rem; }
+.pr-fade { animation: prIn 0.8s ease both; }
+@keyframes prIn { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+#prayer-dhikr .pr-tag, #prayer-info .pr-tag { display: inline-block; font-size: 1.2rem; font-weight: 650; padding: 0.05rem 0.7rem; border-radius: 0.9rem; background: rgba(255, 214, 120, 0.28); color: #ffe7b0; }
+#prayer-dhikr .pr-tag.v { background: rgba(140, 200, 255, 0.26); color: #cfe8ff; }
+#prayer-info .pr-tag.h { background: rgba(160, 255, 200, 0.22); color: #d6ffe6; }
+#prayer-dhikr .pr-dhikr { margin-top: 0.4rem; font-size: 1.5rem; line-height: 2.3rem; font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+#prayer-info .pr-main { margin-top: 0.35rem; font-size: 2rem; line-height: 2.6rem; font-weight: 650; }
+#prayer-dhikr .pr-count, #prayer-info .pr-count { margin-top: 0.3rem; font-size: 1.15rem; line-height: 1.6rem; color: rgba(255, 255, 255, 0.7); }
+
+/* out of the way of every page and menu, like the clock */
+html.setting #prayer-strip, html.setting #prayer-dhikr, html.setting #prayer-info,
+html.gearing #prayer-strip, html.gearing #prayer-dhikr, html.gearing #prayer-info,
+html.apping #prayer-strip, html.apping #prayer-dhikr, html.apping #prayer-info,
+html.lifting #prayer-strip, html.lifting #prayer-dhikr, html.lifting #prayer-info,
+html.welcoming #prayer-strip, html.welcoming #prayer-dhikr, html.welcoming #prayer-info,
+html.bedtime-dim #prayer-strip, html.bedtime-dim #prayer-dhikr, html.bedtime-dim #prayer-info,
+html.dock-down #prayer-strip, html.dock-down #prayer-dhikr, html.dock-down #prayer-info,
+html.no-clock #prayer-strip, html.no-clock #prayer-dhikr, html.no-clock #prayer-info { display: none !important; }

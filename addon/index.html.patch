@@ -1,0 +1,20 @@
+diff --git a/tv-home/web/index.html b/tv-home/web/index.html
+index 65fe3cf..bd547ca 100644
+--- a/tv-home/web/index.html
++++ b/tv-home/web/index.html
+@@ -9,6 +9,7 @@
+ <title>Home</title>
+ <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="app.css">
++<link rel="stylesheet" href="prayer.css">
+ <link rel="stylesheet" href="widgets.css">
+ <link rel="stylesheet" href="ask.css">
+ </head>
+@@ -229,6 +230,7 @@
+ <script src="spotify-player.js"></script>
+ <script src="cards.js"></script>
+ <script src="shabbat.js"></script>
++<script src="prayer.js"></script>
+ <!-- couch-tv Studio is opt in: designer-gate.js decides, and with it off design.js is never started -->
+ <script src="designer-gate.js"></script>
+ <script src="app-catalogue.js"></script>
