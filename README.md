@@ -16,8 +16,7 @@ Notes
   the official Habous table for the Rabat-Salé-Kénitra region (11-18 Dec 2026): 47 of 48 times match to the minute for Rabat.
   Tiflet is computed from its own coordinates (about 2 minutes before Rabat). Check a few days against the Habous
   timetable for Tiflet and adjust `CFG.tune` if needed.
-- Morning adhkar are copied from the islambook.com page supplied by the owner. The evening set still has only two
-  items (from memory) plus the adhkar said both morning and evening: add islambook's evening page.
+- Morning and evening adhkar are copied from the islambook.com pages supplied by the owner (PDF), with their counts.
 - Verses and hadiths of the day were written from memory: review them.
 - Hijri date uses the Umm al-Qura calendar; set `CFG.hijriOffset` if it differs from the announced date.
 - Weather (Open-Meteo) and rates (open.er-api.com) need internet; a card is simply left out if a call fails.
