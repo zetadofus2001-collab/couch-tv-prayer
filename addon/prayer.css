@@ -28,7 +28,7 @@ html.lighter #prayer-strip, html.lighter #prayer-dhikr, html.lighter #prayer-inf
    hadith), on the right the date, the countdown, the weather and the rates, one at a time */
 #prayer-dhikr, #prayer-info { display: none; }
 html.theme-night #prayer-dhikr.on, html.theme-night #prayer-info.on {
-  display: block; position: fixed; top: 15.5%; z-index: 1; pointer-events: none;
+  display: block; position: fixed; top: 17%; z-index: 1; pointer-events: none;
   width: 31rem; box-sizing: border-box; padding: 0.8rem 1.2rem 0.9rem; border-radius: 1.4rem; text-align: right; color: #fff;
   background: rgba(14, 16, 28, 0.46); backdrop-filter: blur(1rem) saturate(1.2); -webkit-backdrop-filter: blur(1rem) saturate(1.2);
   box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.14), 0 0.75rem 2rem rgba(0, 0, 0, 0.28);

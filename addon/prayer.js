@@ -16,7 +16,7 @@
   var CFG = {
     name: "تيفلت",
     lat: 33.8947, lon: -6.3064,
-    tz: "Africa/Casablanca",            // civil time of the town; the TV's own zone is the fallback
+    tz: "",                             // "" = the TV's own time zone (so every time agrees with the TV clock, Ramadan clock change included)
     fajrAngle: 19, ishaAngle: 17,
     asrFactor: 1,                       // 1 = the usual shadow; 2 = the Hanafi shadow
     // minutes added to the astronomical time, then rounded to the minute. Fitted to the Habous table of the
@@ -97,7 +97,7 @@
   function zoneParts(ms, tz) {
     try {
       if (!fmtCache || fmtCache.tz !== tz) {
-        fmtCache = { tz: tz, f: new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) };
+        fmtCache = { tz: tz, f: new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) };
       }
       var o = {}, parts = fmtCache.f.formatToParts(new Date(ms));
       for (var i = 0; i < parts.length; i++) o[parts[i].type] = +parts[i].value;
@@ -248,13 +248,20 @@
   function hijriOf(ms, cfg) {
     cfg = cfg || CFG;
     try {
-      if (!hijriFmt) hijriFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: cfg.tz, day: "numeric", month: "numeric", year: "numeric" });
+      if (!hijriFmt) hijriFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: cfg.tz || undefined, day: "numeric", month: "numeric", year: "numeric" });
       var parts = hijriFmt.formatToParts(new Date(ms + (cfg.hijriOffset || 0) * 86400000)), o = {};
       for (var i = 0; i < parts.length; i++) o[parts[i].type] = parseInt(parts[i].value, 10);
       var y = o.year || o.relatedYear;
       if (isFinite(o.day) && isFinite(o.month) && isFinite(y) && y > 1300 && y < 1700) return { d: o.day, m: o.month, y: y };
-    } catch (e) { /* no such calendar on this TV: the card is left out */ }
-    return null;
+    } catch (e) { /* no such calendar on this TV: the arithmetic calendar below */ }
+    // the tabular civil calendar (at most a day from Umm al-Qura), worked out from the town's civil date
+    var p = zoneParts(ms + ((cfg.hijriOffset || 0) + 1) * 86400000, cfg.tz), jd = Math.floor(Date.UTC(p.y, p.m - 1, p.d) / 86400000) + 2440588;
+    var l = jd - 1948440 + 10632, n = Math.floor((l - 1) / 10631), j;
+    l = l - 10631 * n + 354;
+    j = Math.floor((10985 - l) / 5316) * Math.floor(50 * l / 17719) + Math.floor(l / 5670) * Math.floor(43 * l / 15238);
+    l = l - Math.floor((30 - j) / 15) * Math.floor(17719 * j / 50) - Math.floor(j / 16) * Math.floor(15238 * j / 43) + 29;
+    var m = Math.floor(24 * l / 709);
+    return { d: l - Math.floor(709 * m / 24), m: m, y: 30 * n + j - 30, est: true };
   }
   var HMONTHS = ["", "محرّم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوّال", "ذو القعدة", "ذو الحجة"];
   function hijriText(h) { return h.d + " " + HMONTHS[h.m] + " " + h.y + " هـ"; }
@@ -341,7 +348,7 @@
   // the info card's panels right now: [{tag, main, sub}], only those that have data
   function panels(now) {
     var out = [], h = hijriOf(now);
-    if (h) out.push({ id: "hijri", tag: "التاريخ الهجري", main: hijriText(h), sub: "حسب تقويم أم القرى" });
+    if (h) out.push({ id: "hijri", tag: "التاريخ الهجري", main: hijriText(h), sub: h.est ? "حساب تقريبي، قد يختلف يومًا" : "حسب تقويم أم القرى" });
     var oc = h ? nextOccasion(now) : null;
     if (oc) {
       out.push({ id: "occ", tag: "العدّ التنازلي", main: oc.days === 0 ? oc.name + " اليوم" : oc.name + " بعد " + daysWord(oc.days),
